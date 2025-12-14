@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supr | Premium Dinner Access Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --black: #0f0f0f;
+            --success: #4CAF50;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-verified {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .badge-gold {
+            background-color: var(--gold);
+            color: var(--black);
+        }
+
+        .badge-black {
+            background-color: var(--black);
+            color: white;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* Home Feed */
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feed {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .host-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .host-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+
+        .host-details h3 {
+            margin-bottom: 0.25rem;
+        }
+
+        .host-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .dinner-details {
+            margin: 1rem 0;
+        }
+
+        .dinner-details p {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #d63a55;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: #0f0f1f;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Verification Section */
+        .verification-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .verification-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .verification-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        .step.active .step-number {
+            background: var(--accent);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: var(--success);
+            color: white;
+        }
+
+        .step.completed .step-number::after {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            text-align: center;
+            max-width: 120px;
+        }
+
+        /* Admin Dashboard */
+        .admin-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .admin-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+        }
+
+        .admin-sidebar ul {
+            list-style: none;
+        }
+
+        .admin-sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-sidebar a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .admin-sidebar a:hover, .admin-sidebar a.active {
+            background: rgba(26, 26, 46, 0.1);
+        }
+
+        .admin-main {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: rgba(26, 26, 46, 0.05);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: rgba(26, 26, 46, 0.02);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Payment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .payment-flow {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .payment-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .payment-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .payment-step i {
+            margin-right: 1rem;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .payment-step.completed i {
+            color: var(--success);
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1rem;
+            height: 600px;
+        }
+
+        .chat-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-list-header {
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chat-item:hover, .chat-item.active {
+            background: rgba(26, 26, 46, 0.05);
+        }
+
+        .chat-window {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 70%;
+        }
+
+        .message.sent {
+            margin-left: auto;
+        }
+
+        .message-content {
+            padding: 0.75rem 1rem;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.sent .message-content {
+            background: var(--accent);
+            color: white;
+            border-top-right-radius: 4px;
+        }
+
+        .message.received .message-content {
+            border-top-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+            text-align: right;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .p-1 { padding: 1rem; }
+        .p-2 { padding: 2rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container, nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .feed {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-container {
+                grid-template-columns: 1fr;
+                height: 400px;
+            }
+
+            .verification-steps {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .verification-steps::before {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Supr</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="discover">Discover</a></li>
+                    <li><a href="#" class="nav-link" data-page="invitations">My Invitations</a></li>
+                    <li><a href="#" class="nav-link" data-page="verification">Verification</a></li>
+                    <li><a href="#" class="nav-link admin-only hidden" data-page="admin">Admin Dashboard</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="notification">
+                    <i class="fas fa-bell fa-lg"></i>
+                    <div class="notification-dot"></div>
+                </div>
+                <span class="badge badge-gold">Gold Tier</span>
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="profile-img" id="profile-img">
+                <div class="hidden" id="user-name">Alex Morgan</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+            <h1 class="section-title">Featured Hosts <span class="badge badge-black">Exclusive</span></h1>
+            <div class="feed" id="featured-hosts">
+                <!-- Featured hosts will be loaded here by JavaScript -->
+            </div>
+
+            <h1 class="section-title">Upcoming Events</h1>
+            <div class="feed" id="featured-events">
+                <!-- Featured events will be loaded here by JavaScript -->
+            </div>
+
+            <h1 class="section-title">Recommended for You</h1>
+            <div class="feed" id="recommended-dinners">
+                <!-- Recommended dinners will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Discover Page -->
+        <div id="discover-page" class="page hidden">
+            <div class="section-title">
+                <h2>Discover Extraordinary Hosts</h2>
+                <div>
+                    <select id="filter-tier" class="btn-outline" style="padding: 0.5rem; margin-right: 0.5rem;">
+                        <option value="all">All Tiers</option>
+                        <option value="verified">Verified</option>
+                        <option value="gold">Gold</option>
+                        <option value="black">Black</option>
+                    </select>
+                    <select id="filter-category" class="btn-outline" style="padding: 0.5rem;">
+                        <option value="all">All Categories</option>
+                        <option value="founder">Founders</option>
+                        <option value="influencer">Influencers</option>
+                        <option value="model">Models</option>
+                        <option value="mentor">Mentors</option>
+                    </select>
+                </div>
+            </div>
+            <div class="feed" id="discover-hosts">
+                <!-- Discover hosts will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Invitations Page -->
+        <div id="invitations-page" class="page hidden">
+            <div class="section-title">
+                <h2>My Invitations</h2>
+                <button class="btn" id="send-invite-btn">Send New Invitation</button>
+            </div>
+            
+            <div class="tabs" style="margin-bottom: 2rem;">
+                <button class="btn btn-secondary tab-btn active" data-tab="pending">Pending</button>
+                <button class="btn btn-outline tab-btn" data-tab="accepted">Accepted</button>
+                <button class="btn btn-outline tab-btn" data-tab="completed">Completed</button>
+            </div>
+            
+            <div id="invitations-container">
+                <!-- Invitations will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Verification Page -->
+        <div id="verification-page" class="page hidden">
+            <div class="verification-section">
+                <h2 class="section-title">Account Verification</h2>
+                <p>Complete verification to unlock higher tiers and access exclusive dinners.</p>
+                
+                <div class="verification-steps">
+                    <div class="step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Basic Profile</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Identity (KYC)</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Background Check</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Tier Approval</div>
+                    </div>
+                </div>
+                
+                <div id="verification-content">
+                    <h3>Identity Verification (KYC)</h3>
+                    <p>Please upload the following documents for verification:</p>
+                    
+                    <div style="margin: 1.5rem 0;">
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Government ID</label>
+                            <input type="file" id="gov-id" accept="image/*,.pdf" style="width: 100%; padding: 0.5rem;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Proof of Address</label>
+                            <input type="file" id="proof-address" accept="image/*,.pdf" style="width: 100%; padding: 0.5rem;">
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Selfie with ID</label>
+                            <input type="file" id="selfie-id" accept="image/*" style="width: 100%; padding: 0.5rem;">
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="submit-verification">Submit for Verification</button>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+                        <i class="fas fa-shield-alt"></i> Your data is secured with 256-bit encryption and will be verified through our partner, Stripe Identity.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="verification-section mt-2">
+                <h3>Your Current Tier: <span class="badge badge-gold">Gold</span></h3>
+                <p>Gold tier benefits:</p>
+                <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                    <li>Access to Gold and Verified hosts</li>
+                    <li>Priority support</li>
+                    <li>Invitation analytics</li>
+                    <li>Monthly exclusive events</li>
+                </ul>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h4>Upgrade to Black Tier</h4>
+                    <p>Black tier offers exclusive access to the most sought-after hosts and events.</p>
+                    <button class="btn btn-secondary" id="upgrade-tier">Apply for Black Tier</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-page" class="page hidden">
+            <div class="admin-container">
+                <div class="admin-sidebar">
+                    <ul>
+                        <li><a href="#" class="admin-nav active" data-admin-tab="overview">Overview</a></li>
+                        <li><a href="#" class="admin-nav" data-admin-tab="users">User Management</a></li>
+                        <li><a href="#" class="admin-nav" data-admin-tab="hosts">Host Applications</a></li>
+                        <li><a href="#" class="admin-nav" data-admin-tab="invites">Invitation Monitoring</a></li>
+                        <li><a href="#" class="admin-nav" data-admin-tab="disputes">Disputes & Escrow</a></li>
+                        <li><a href="#" class="admin-nav" data-admin-tab="settings">Platform Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="admin-main">
+                    <div id="admin-overview" class="admin-tab">
+                        <h2>Admin Dashboard</h2>
+                        <p>Welcome back, Admin. Here's what's happening on Supr today.</p>
+                        
+                        <div class="stats">
+                            <div class="stat-card">
+                                <h4>Total Users</h4>
+                                <div class="stat-number">1,247</div>
+                                <p>+12% this week</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Active Invitations</h4>
+                                <div class="stat-number">48</div>
+                                <p>3 pending approval</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Escrow Balance</h4>
+                                <div class="stat-number">$24,580</div>
+                                <p>Held in Stripe</p>
+                            </div>
+                            <div class="stat-card">
+                                <h4>Avg. Rating</h4>
+                                <div class="stat-number">4.8</div>
+                                <p>From 324 reviews</p>
+                            </div>
+                        </div>
+                        
+                        <h3>Recent Activity</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-activity">
+                                    <!-- Admin activity loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-users" class="admin-tab hidden">
+                        <h2>User Management</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Tier</th>
+                                        <th>Status</th>
+                                        <th>Verification</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-list">
+                                    <!-- Users loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-hosts" class="admin-tab hidden">
+                        <h2>Host Applications</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Applicant</th>
+                                        <th>Requested Tier</th>
+                                        <th>Submitted</th>
+                                        <th>Documents</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="host-applications">
+                                    <!-- Host applications loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-invites" class="admin-tab hidden">
+                        <h2>Invitation Monitoring</h2>
+                        <p>All active dinner invitations and their status.</p>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Guest</th>
+                                        <th>Host</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Escrow Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-invitations">
+                                    <!-- Invitations loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-disputes" class="admin-tab hidden">
+                        <h2>Disputes & Escrow Management</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Case ID</th>
+                                        <th>Parties</th>
+                                        <th>Amount</th>
+                                        <th>Issue</th>
+                                        <th>Filed</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="disputes-list">
+                                    <!-- Disputes loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="admin-settings" class="admin-tab hidden">
+                        <h2>Platform Settings</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <h3>Fee Structure</h3>
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem;">Platform Fee (%)</label>
+                                    <input type="number" id="platform-fee" value="15" min="0" max="30" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem;">Minimum Dinner Price ($)</label>
+                                    <input type="number" id="min-price" value="100" min="50" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                </div>
+                            </div>
+                            <div>
+                                <h3>Tier Requirements</h3>
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem;">Gold Tier Minimum Rating</label>
+                                    <input type="number" id="gold-rating" value="4.5" min="0" max="5" step="0.1" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem;">Black Tier Invitation Minimum</label>
+                                    <input type="number" id="black-invites" value="10" min="0" style="width: 100%; padding: 0.5rem; border: 1px solid #e0e0e0; border-radius: 4px;">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn mt-2" id="save-settings">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div id="chat-page" class="page hidden">
+            <div class="chat-container">
+                <div class="chat-list">
+                    <div class="chat-list-header">
+                        <h3>Messages</h3>
+                    </div>
+                    <div class="chat-items" id="chat-list">
+                        <!-- Chat list loaded by JS -->
+                    </div>
+                </div>
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div>
+                            <h3 id="chat-with-name">Select a conversation</h3>
+                            <p id="chat-with-tier" style="font-size: 0.9rem; opacity: 0.9;"></p>
+                        </div>
+                        <button class="btn btn-outline" id="close-chat">Close Chat</button>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Messages loaded by JS -->
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="message-input" placeholder="Type your message..." disabled>
+                        <button class="btn" id="send-message" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Send Dinner Invitation</h2>
+                <button class="close-modal" id="close-payment-modal">&times;</button>
+            </div>
+            
+            <div id="payment-content">
+                <!-- Payment flow loaded by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>Supr</h3>
+                <p>Connecting extraordinary people through premium dinner experiences.</p>
+                <div style="margin-top: 1rem;">
+                    <i class="fab fa-apple fa-lg" style="margin-right: 1rem;"></i>
+                    <i class="fab fa-google-play fa-lg"></i>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Platform</h3>
+                <ul>
+                    <li><a href="#">How It Works</a></li>
+                    <li><a href="#">Become a Host</a></li>
+                    <li><a href="#">Safety & Trust</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Escrow Agreement</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Partnerships</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>&copy; 2023 Supr. All rights reserved. Payments secured by Stripe.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mock data for the application
+        const mockData = {
+            currentUser: {
+                id: 1,
+                name: "Alex Morgan",
+                tier: "gold",
+                profileImg: "https://randomuser.me/api/portraits/men/32.jpg",
+                isAdmin: true
+            },
+            
+            hosts: [
+                {
+                    id: 1,
+                    name: "Sarah Chen",
+                    title: "Tech Founder",
+                    tier: "black",
+                    price: 500,
+                    category: "founder",
+                    rating: 4.9,
+                    location: "San Francisco",
+                    date: "2023-12-15",
+                    time: "7:00 PM",
+                    description: "Discuss startup scaling over modern Asian cuisine.",
+                    profileImg: "https://randomuser.me/api/portraits/women/44.jpg",
+                    featured: true
+                },
+                {
+                    id: 2,
+                    name: "Marcus Johnson",
+                    title: "Celebrity Chef",
+                    tier: "black",
+                    price: 750,
+                    category: "influencer",
+                    rating: 4.8,
+                    location: "New York",
+                    date: "2023-12-18",
+                    time: "8:30 PM",
+                    description: "Private cooking lesson and dinner at my Michelin-star restaurant.",
+                    profileImg: "https://randomuser.me/api/portraits/men/22.jpg",
+                    featured: true
+                },
+                {
+                    id: 3,
+                    name: "Elena Rodriguez",
+                    title: "Fashion Model",
+                    tier: "gold",
+                    price: 300,
+                    category: "model",
+                    rating: 4.7,
+                    location: "Miami",
+                    date: "2023-12-20",
+                    time: "7:30 PM",
+                    description: "Dinner and conversation about the fashion industry.",
+                    profileImg: "https://randomuser.me/api/portraits/women/33.jpg",
+                    featured: false
+                },
+                {
+                    id: 4,
+                    name: "David Park",
+                    title: "VC Partner",
+                    tier: "verified",
+                    price: 250,
+                    category: "mentor",
+                    rating: 4.6,
+                    location: "Austin",
+                    date: "2023-12-22",
+                    time: "6:00 PM",
+                    description: "Pitch feedback and networking over steak dinner.",
+                    profileImg: "https://randomuser.me/api/portraits/men/55.jpg",
+                    featured: false
+                },
+                {
+                    id: 5,
+                    name: "Olivia Bennett",
+                    title: "Hollywood Actress",
+                    tier: "black",
+                    price: 1000,
+                    category: "influencer",
+                    rating: 4.9,
+                    location: "Los Angeles",
+                    date: "2023-12-25",
+                    time: "8:00 PM",
+                    description: "Exclusive Christmas dinner and conversation.",
+                    profileImg: "https://randomuser.me/api/portraits/women/68.jpg",
+                    featured: true
+                },
+                {
+                    id: 6,
+                    name: "James Wilson",
+                    title: "Best-selling Author",
+                    tier: "gold",
+                    price: 350,
+                    category: "mentor",
+                    rating: 4.5,
+                    location: "Chicago",
+                    date: "2023-12-28",
+                    time: "7:00 PM",
+                    description: "Discuss writing and storytelling over Italian cuisine.",
+                    profileImg: "https://randomuser.me/api/portraits/men/76.jpg",
+                    featured: false
+                }
+            ],
+            
+            invitations: [
+                {
+                    id: 101,
+                    hostId: 1,
+                    guestId: 1,
+                    status: "pending",
+                    date: "2023-12-15",
+                    time: "7:00 PM",
+                    location: "San Francisco",
+                    amount: 500,
+                    createdAt: "2023-12-10"
+                },
+                {
+                    id: 102,
+                    hostId: 3,
+                    guestId: 1,
+                    status: "accepted",
+                    date: "2023-12-20",
+                    time: "7:30 PM",
+                    location: "Miami",
+                    amount: 300,
+                    createdAt: "2023-12-05",
+                    chatId: 1
+                },
+                {
+                    id: 103,
+                    hostId: 4,
+                    guestId: 1,
+                    status: "completed",
+                    date: "2023-12-05",
+                    time: "6:00 PM",
+                    location: "Austin",
+                    amount: 250,
+                    createdAt: "2023-11-28",
+                    rating: 5,
+                    review: "Great conversation and valuable insights!"
+                }
+            ],
+            
+            chats: [
+                {
+                    id: 1,
+                    hostId: 3,
+                    guestId: 1,
+                    lastMessage: "Looking forward to our dinner next week!",
+                    lastMessageTime: "10:30 AM",
+                    unread: true,
+                    messages: [
+                        { id: 1, sender: "host", text: "Hi Alex, thanks for the invitation!", time: "10:00 AM" },
+                        { id: 2, sender: "guest", text: "My pleasure! I'm really looking forward to it.", time: "10:05 AM" },
+                        { id: 3, sender: "host", text: "Me too. Should we meet at the restaurant or somewhere else first?", time: "10:15 AM" },
+                        { id: 4, sender: "guest", text: "Let's meet at the restaurant. 7:30 PM sharp!", time: "10:20 AM" },
+                        { id: 5, sender: "host", text: "Perfect. Looking forward to our dinner next week!", time: "10:30 AM" }
+                    ]
+                }
+            ],
+            
+            adminUsers: [
+                { id: 1001, name: "Alex Morgan", tier: "gold", status: "active", verification: "verified" },
+                { id: 1002, name: "Sarah Chen", tier: "black", status: "active", verification: "verified" },
+                { id: 1003, name: "Marcus Johnson", tier: "black", status: "active", verification: "verified" },
+                { id: 1004, name: "Michael Brown", tier: "verified", status: "pending", verification: "kyc_pending" },
+                { id: 1005, name: "Jessica Taylor", tier: "basic", status: "active", verification: "unverified" }
+            ],
+            
+            hostApplications: [
+                { id: 2001, name: "Rachel Green", requestedTier: "gold", submitted: "2023-12-09", documents: 3 },
+                { id: 2002, name: "Tom Anderson", requestedTier: "verified", submitted: "2023-12-10", documents: 2 },
+                { id: 2003, name: "Lisa Wang", requestedTier: "black", submitted: "2023-12-11", documents: 4 }
+            ],
+            
+            adminInvitations: [
+                { id: 101, guest: "Alex Morgan", host: "Sarah Chen", date: "2023-12-15", amount: 500, escrow: "held" },
+                { id: 102, guest: "Michael Brown", host: "Marcus Johnson", date: "2023-12-18", amount: 750, escrow: "held" },
+                { id: 103, guest: "Jessica Taylor", host: "Elena Rodriguez", date: "2023-12-20", amount: 300, escrow: "released" }
+            ],
+            
+            disputes: [
+                { id: "D-001", parties: "John Doe vs. Emma Smith", amount: 400, issue: "No-show", filed: "2023-12-08", status: "under_review" },
+                { id: "D-002", parties: "Robert Kim vs. Lisa Wang", amount: 600, issue: "Service quality", filed: "2023-12-10", status: "pending" }
+            ],
+            
+            adminActivity: [
+                { user: "System", action: "New host application received", time: "10:30 AM", status: "pending" },
+                { user: "Admin", action: "Approved user verification", time: "9:45 AM", status: "completed" },
+                { user: "System", action: "Escrow released for invitation #103", time: "9:30 AM", status: "completed" },
+                { user: "Sarah Chen", action: "Updated profile information", time: "8:15 AM", status: "completed" }
+            ]
+        };
+
+        // Application State
+        let currentPage = 'home';
+        let currentAdminTab = 'overview';
+        let selectedHostForPayment = null;
+        let activeChatId = null;
+        let paymentFlowStep = 1;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current user info
+            document.getElementById('profile-img').src = mockData.currentUser.profileImg;
+            document.getElementById('user-name').textContent = mockData.currentUser.name;
+            
+            if (mockData.currentUser.isAdmin) {
+                document.querySelector('.admin-only').classList.remove('hidden');
+            }
+            
+            // Load home page data
+            loadHomePage();
+            
+            // Set up navigation
+            setupNavigation();
+            
+            // Set up admin navigation
+            setupAdminNavigation();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Simulate loading time
+            setTimeout(() => {
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.opacity = '1';
+                });
+            }, 100);
+        });
+
+        // Setup navigation
+        function setupNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    if (page === 'admin' && !mockData.currentUser.isAdmin) {
+                        alert('Admin access required');
+                        return;
+                    }
+                    
+                    navigateTo(page);
+                });
+            });
+            
+            // Profile image click
+            document.getElementById('profile-img').addEventListener('click', function() {
+                alert('Profile menu would open here');
+            });
+            
+            // Notification icon click
+            document.querySelector('.notification').addEventListener('click', function() {
+                alert('You have 3 new notifications:\n1. Your invitation was accepted\n2. Verification approved\n3. New message from Sarah Chen');
+            });
+        }
+
+        // Setup admin navigation
+        function setupAdminNavigation() {
+            document.querySelectorAll('.admin-nav').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tab = this.getAttribute('data-admin-tab');
+                    
+                    // Update active tab
+                    document.querySelectorAll('.admin-nav').forEach(nav => {
+                        nav.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Show selected tab
+                    document.querySelectorAll('.admin-tab').forEach(tabEl => {
+                        tabEl.classList.add('hidden');
+                    });
+                    document.getElementById(`admin-${tab}`).classList.remove('hidden');
+                    
+                    currentAdminTab = tab;
+                    
+                    // Load data for the tab if needed
+                    if (tab === 'users') loadAdminUsers();
+                    else if (tab === 'hosts') loadHostApplications();
+                    else if (tab === 'invites') loadAdminInvitations();
+                    else if (tab === 'disputes') loadDisputes();
+                });
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Close payment modal
+            document.getElementById('close-payment-modal').addEventListener('click', closePaymentModal);
+            
+            // Send invitation button
+            document.getElementById('send-invite-btn').addEventListener('click', function() {
+                openSendInvitationModal();
+            });
+            
+            // Tab buttons on invitations page
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.getAttribute('data-tab');
+                    
+                    // Update active tab button
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('active');
+                        b.classList.add('btn-outline');
+                        b.classList.remove('btn-secondary');
+                    });
+                    this.classList.add('active');
+                    this.classList.remove('btn-outline');
+                    this.classList.add('btn-secondary');
+                    
+                    // Load invitations for this tab
+                    loadInvitations(tab);
+                });
+            });
+            
+            // Filter on discover page
+            document.getElementById('filter-tier').addEventListener('change', loadDiscoverHosts);
+            document.getElementById('filter-category').addEventListener('change', loadDiscoverHosts);
+            
+            // Verification submit
+            document.getElementById('submit-verification').addEventListener('click', function() {
+                alert('Verification documents submitted! Our team will review them within 24 hours.');
+                document.querySelectorAll('.verification-steps .step')[1].classList.remove('active');
+                document.querySelectorAll('.verification-steps .step')[1].classList.add('completed');
+                document.querySelectorAll('.verification-steps .step')[2].classList.add('active');
+            });
+            
+            // Upgrade tier button
+            document.getElementById('upgrade-tier').addEventListener('click', function() {
+                alert('Black tier application submitted! This requires additional verification and review.');
+            });
+            
+            // Save admin settings
+            document.getElementById('save-settings').addEventListener('click', function() {
+                alert('Platform settings saved successfully!');
+            });
+            
+            // Close chat button
+            document.getElementById('close-chat').addEventListener('click', function() {
+                navigateTo('invitations');
+            });
+            
+            // Send message button
+            document.getElementById('send-message').addEventListener('click', sendMessage);
+            
+            // Enter key in message input
+            document.getElementById('message-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Close modal on outside click
+            document.getElementById('payment-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePaymentModal();
+                }
+            });
+        }
+
+        // Navigate to a page
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(pageEl => {
+                pageEl.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(`${page}-page`).classList.remove('hidden');
+            
+            // Update current page
+            currentPage = page;
+            
+            // Load page-specific data
+            if (page === 'home') {
+                loadHomePage();
+            } else if (page === 'discover') {
+                loadDiscoverHosts();
+            } else if (page === 'invitations') {
+                loadInvitations('pending');
+            } else if (page === 'admin') {
+                loadAdminOverview();
+            } else if (page === 'chat') {
+                loadChats();
+            }
+        }
+
+        // Load home page data
+        function loadHomePage() {
+            const featuredHostsContainer = document.getElementById('featured-hosts');
+            const featuredEventsContainer = document.getElementById('featured-events');
+            const recommendedContainer = document.getElementById('recommended-dinners');
+            
+            // Clear containers
+            featuredHostsContainer.innerHTML = '';
+            featuredEventsContainer.innerHTML = '';
+            recommendedContainer.innerHTML = '';
+            
+            // Featured hosts (Black tier only)
+            const featuredHosts = mockData.hosts.filter(host => host.tier === 'black' && host.featured);
+            featuredHosts.forEach(host => {
+                featuredHostsContainer.appendChild(createHostCard(host));
+            });
+            
+            // Featured events (special events)
+            const featuredEvents = mockData.hosts.filter(host => host.price > 700);
+            featuredEvents.forEach(host => {
+                featuredEventsContainer.appendChild(createHostCard(host));
+            });
+            
+            // Recommended dinners (based on user tier)
+            const recommended = mockData.hosts.filter(host => 
+                (mockData.currentUser.tier === 'gold' && (host.tier === 'gold' || host.tier === 'verified')) ||
+                (mockData.currentUser.tier === 'black' && host.tier === 'black')
+            ).slice(0, 4);
+            
+            recommended.forEach(host => {
+                recommendedContainer.appendChild(createHostCard(host));
+            });
+        }
+
+        // Load discover hosts
+        function loadDiscoverHosts() {
+            const container = document.getElementById('discover-hosts');
+            const tierFilter = document.getElementById('filter-tier').value;
+            const categoryFilter = document.getElementById('filter-category').value;
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Filter hosts
+            let filteredHosts = [...mockData.hosts];
+            
+            if (tierFilter !== 'all') {
+                filteredHosts = filteredHosts.filter(host => host.tier === tierFilter);
+            }
+            
+            if (categoryFilter !== 'all') {
+                filteredHosts = filteredHosts.filter(host => host.category === categoryFilter);
+            }
+            
+            // Add hosts to container
+            filteredHosts.forEach(host => {
+                container.appendChild(createHostCard(host));
+            });
+            
+            // If no hosts found
+            if (filteredHosts.length === 0) {
+                container.innerHTML = '<div class="text-center p-2"><p>No hosts found matching your criteria.</p></div>';
+            }
+        }
+
+        // Create a host card element
+        function createHostCard(host) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('data-host-id', host.id);
+            
+            let tierBadge = '';
+            if (host.tier === 'black') {
+                tierBadge = '<span class="badge badge-black">Black Tier</span>';
+            } else if (host.tier === 'gold') {
+                tierBadge = '<span class="badge badge-gold">Gold Tier</span>';
+            } else {
+                tierBadge = '<span class="badge badge-verified">Verified</span>';
+            }
+            
+            card.innerHTML = `
+                <div class="card-header">
+                    <h3>${host.name}</h3>
+                    ${tierBadge}
+                </div>
+                <div class="card-body">
+                    <div class="host-info">
+                        <img src="${host.profileImg}" alt="${host.name}" class="host-img">
+                        <div class="host-details">
+                            <h3>${host.title}</h3>
+                            <p><i class="fas fa-star" style="color: #FFD700;"></i> ${host.rating} • ${host.category}</p>
+                        </div>
+                    </div>
+                    <div class="dinner-details">
+                        <p><i class="fas fa-map-marker-alt"></i> ${host.location}</p>
+                        <p><i class="fas fa-calendar"></i> ${host.date} at ${host.time}</p>
+                        <p>${host.description}</p>
+                    </div>
+                    <div class="price">$${host.price}</div>
+                    <button class="btn invite-btn" style="width: 100%;">Send Invitation</button>
+                </div>
+            `;
+            
+            // Add event listener to invitation button
+            card.querySelector('.invite-btn').addEventListener('click', function() {
+                selectedHostForPayment = host;
+                openPaymentModal();
+            });
+            
+            return card;
+        }
+
+        // Load invitations
+        function loadInvitations(status) {
+            const container = document.getElementById('invitations-container');
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Filter invitations by status
+            const filteredInvitations = mockData.invitations.filter(inv => inv.status === status);
+            
+            if (filteredInvitations.length === 0) {
+                container.innerHTML = '<div class="text-center p-2"><p>No invitations found.</p></div>';
+                return;
+            }
+            
+            // Create invitation cards
+            filteredInvitations.forEach(invitation => {
+                const host = mockData.hosts.find(h => h.id === invitation.hostId);
+                if (!host) return;
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                let statusBadge = '';
+                if (invitation.status === 'pending') {
+                    statusBadge = '<span class="badge" style="background: #FF9800;">Pending</span>';
+                } else if (invitation.status === 'accepted') {
+                    statusBadge = '<span class="badge badge-verified">Accepted</span>';
+                } else {
+                    statusBadge = '<span class="badge" style="background: #9E9E9E;">Completed</span>';
+                }
+                
+                let actions = '';
+                if (invitation.status === 'pending') {
+                    actions = '<button class="btn btn-outline cancel-btn" style="margin-right: 0.5rem;">Cancel</button>';
+                } else if (invitation.status === 'accepted') {
+                    actions = '<button class="btn chat-btn">Open Chat</button>';
+                } else if (invitation.status === 'completed') {
+                    actions = `<p><strong>Your rating:</strong> ${invitation.rating}/5</p><p>${invitation.review}</p>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3>Invitation to ${host.name}</h3>
+                        ${statusBadge}
+                    </div>
+                    <div class="card-body">
+                        <div class="host-info">
+                            <img src="${host.profileImg}" alt="${host.name}" class="host-img">
+                            <div class="host-details">
+                                <h3>${host.title}</h3>
+                                <p><i class="fas fa-star" style="color: #FFD700;"></i> ${host.rating}</p>
+                            </div>
+                        </div>
+                        <div class="dinner-details">
+                            <p><i class="fas fa-map-marker-alt"></i> ${invitation.location}</p>
+                            <p><i class="fas fa-calendar"></i> ${invitation.date} at ${invitation.time}</p>
+                            <p><strong>Amount:</strong> $${invitation.amount} <span style="color: var(--gray); font-size: 0.9rem;">(held in escrow)</span></p>
+                        </div>
+                        <div class="mt-1">
+                            ${actions}
+                        </div>
+                    </div>
+                `;
+                
+                // Add event listeners
+                if (invitation.status === 'pending') {
+                    card.querySelector('.cancel-btn').addEventListener('click', function() {
+                        if (confirm('Are you sure you want to cancel this invitation? The funds will be refunded.')) {
+                            alert('Invitation cancelled. Refund processed.');
+                            // In a real app, this would update the backend
+                            loadInvitations(status);
+                        }
+                    });
+                } else if (invitation.status === 'accepted') {
+                    card.querySelector('.chat-btn').addEventListener('click', function() {
+                        openChat(invitation.chatId);
+                    });
+                }
+                
+                container.appendChild(card);
+            });
+        }
+
+        // Open payment modal
+        function openPaymentModal() {
+            if (!selectedHostForPayment) return;
+            
+            const modal = document.getElementById('payment-modal');
+            const content = document.getElementById('payment-content');
+            
+            paymentFlowStep = 1;
+            
+            content.innerHTML = `
+                <div class="payment-flow">
+                    <div class="payment-step ${paymentFlowStep >= 1 ? 'active' : ''} ${paymentFlowStep > 1 ? 'completed' : ''}">
+                        <i class="fas ${paymentFlowStep > 1 ? 'fa-check-circle' : 'fa-credit-card'}"></i>
+                        <div>
+                            <strong>Step 1: Payment Authorization</strong>
+                            <p>Authorize payment of $${selectedHostForPayment.price} to be held in escrow.</p>
+                        </div>
+                    </div>
+                    <div class="payment-step ${paymentFlowStep >= 2 ? 'active' : ''} ${paymentFlowStep > 2 ? 'completed' : ''}">
+                        <i class="fas ${paymentFlowStep > 2 ? 'fa-check-circle' : 'fa-paper-plane'}"></i>
+                        <div>
+                            <strong>Step 2: Send Invitation</strong>
+                            <p>Invitation sent to ${selectedHostForPayment.name}. They have 48 hours to respond.</p>
+                        </div>
+                    </div>
+                    <div class="payment-step ${paymentFlowStep >= 3 ? 'active' : ''} ${paymentFlowStep > 3 ? 'completed' : ''}">
+                        <i class="fas ${paymentFlowStep > 3 ? 'fa-check-circle' : 'fa-user-check'}"></i>
+                        <div>
+                            <strong>Step 3: Host Response</strong>
+                            <p>If accepted, chat opens and dinner is scheduled. If declined, automatic refund.</p>
+                        </div>
+                    </div>
+                    <div class="payment-step ${paymentFlowStep >= 4 ? 'active' : ''}">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <strong>Step 4: Dinner & Release</strong>
+                            <p>After the dinner, escrow releases payment to the host.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin: 1.5rem 0;">
+                    <h3>Payment Details</h3>
+                    <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Dinner with ${selectedHostForPayment.name}:</span>
+                            <span>$${selectedHostForPayment.price}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Platform fee (15%):</span>
+                            <span>$${(selectedHostForPayment.price * 0.15).toFixed(2)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid #e0e0e0; padding-top: 0.5rem;">
+                            <span>Total to authorize:</span>
+                            <span>$${(selectedHostForPayment.price * 1.15).toFixed(2)}</span>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+                        <i class="fas fa-lock"></i> Payments are secured with Stripe Connect escrow. Funds are released only after the dinner is completed.
+                    </p>
+                </div>
+                
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn" id="next-payment-step" style="flex: 1;">Authorize Payment & Send Invitation</button>
+                    <button class="btn btn-outline" id="cancel-payment" style="flex: 1;">Cancel</button>
+                </div>
+            `;
+            
+            // Add event listeners
+            document.getElementById('next-payment-step').addEventListener('click', processPaymentStep);
+            document.getElementById('cancel-payment').addEventListener('click', closePaymentModal);
+            
+            // Show modal
+            modal.classList.add('active');
+        }
+
+        // Process payment step
+        function processPaymentStep() {
+            const nextStepBtn = document.getElementById('next-payment-step');
+            
+            if (paymentFlowStep === 1) {
+                // Simulate payment processing
+                nextStepBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                nextStepBtn.disabled = true;
+                
+                setTimeout(() => {
+                    paymentFlowStep = 2;
+                    nextStepBtn.innerHTML = 'Simulate Host Acceptance';
+                    nextStepBtn.disabled = false;
+                    
+                    // Update UI
+                    document.querySelectorAll('.payment-step')[0].classList.add('completed');
+                    document.querySelectorAll('.payment-step')[0].querySelector('i').className = 'fas fa-check-circle';
+                    document.querySelectorAll('.payment-step')[1].classList.add('active');
+                }, 1500);
+            } else if (paymentFlowStep === 2) {
+                // Simulate host acceptance
+                nextStepBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Waiting for response...';
+                nextStepBtn.disabled = true;
+                
+                setTimeout(() => {
+                    paymentFlowStep = 3;
+                    nextStepBtn.innerHTML = 'Simulate Completed Dinner';
+                    nextStepBtn.disabled = false;
+                    
+                    // Update UI
+                    document.querySelectorAll('.payment-step')[1].classList.add('completed');
+                    document.querySelectorAll('.payment-step')[1].querySelector('i').className = 'fas fa-check-circle';
+                    document.querySelectorAll('.payment-step')[2].classList.add('active');
+                }, 2000);
+            } else if (paymentFlowStep === 3) {
+                // Simulate completed dinner
+                nextStepBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Releasing payment...';
+                nextStepBtn.disabled = true;
+                
+                setTimeout(() => {
+                    paymentFlowStep = 4;
+                    nextStepBtn.innerHTML = 'Finish & View Invitation';
+                    nextStepBtn.disabled = false;
+                    
+                    // Update UI
+                    document.querySelectorAll('.payment-step')[2].classList.add('completed');
+                    document.querySelectorAll('.payment-step')[2].querySelector('i').className = 'fas fa-check-circle';
+                    document.querySelectorAll('.payment-step')[3].classList.add('active');
+                }, 1500);
+            } else if (paymentFlowStep === 4) {
+                // Complete the flow
+                alert('Invitation completed successfully! A new invitation has been added to your list.');
+                closePaymentModal();
+                
+                // Add a new invitation to mock data
+                const newInvitation = {
+                    id: mockData.invitations.length + 100,
+                    hostId: selectedHostForPayment.id,
+                    guestId: mockData.currentUser.id,
+                    status: "pending",
+                    date: selectedHostForPayment.date,
+                    time: selectedHostForPayment.time,
+                    location: selectedHostForPayment.location,
+                    amount: selectedHostForPayment.price,
+                    createdAt: new Date().toISOString().split('T')[0]
+                };
+                
+                mockData.invitations.push(newInvitation);
+                
+                // Navigate to invitations page
+                navigateTo('invitations');
+            }
+        }
+
+        // Close payment modal
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.remove('active');
+            selectedHostForPayment = null;
+            paymentFlowStep = 1;
+        }
+
+        // Open send invitation modal (alternative to clicking on a host)
+        function openSendInvitationModal() {
+            // In a real app, this would open a modal to select a host
+            // For this demo, we'll just simulate selecting the first host
+            selectedHostForPayment = mockData.hosts[0];
+            openPaymentModal();
+        }
+
+        // Load admin overview
+        function loadAdminOverview() {
+            const activityContainer = document.getElementById('admin-activity');
+            activityContainer.innerHTML = '';
+            
+            mockData.adminActivity.forEach(activity => {
+                const row = document.createElement('tr');
+                
+                let statusBadge = '';
+                if (activity.status === 'pending') {
+                    statusBadge = '<span class="badge" style="background: #FF9800;">Pending</span>';
+                } else {
+                    statusBadge = '<span class="badge badge-verified">Completed</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${activity.user}</td>
+                    <td>${activity.action}</td>
+                    <td>${activity.time}</td>
+                    <td>${statusBadge}</td>
+                `;
+                
+                activityContainer.appendChild(row);
+            });
+        }
+
+        // Load admin users
+        function loadAdminUsers() {
+            const container = document.getElementById('admin-users-list');
+            container.innerHTML = '';
+            
+            mockData.adminUsers.forEach(user => {
+                const row = document.createElement('tr');
+                
+                let tierBadge = '';
+                if (user.tier === 'black') {
+                    tierBadge = '<span class="badge badge-black">Black</span>';
+                } else if (user.tier === 'gold') {
+                    tierBadge = '<span class="badge badge-gold">Gold</span>';
+                } else if (user.tier === 'verified') {
+                    tierBadge = '<span class="badge badge-verified">Verified</span>';
+                } else {
+                    tierBadge = '<span class="badge" style="background: #9E9E9E;">Basic</span>';
+                }
+                
+                let statusBadge = '';
+                if (user.status === 'active') {
+                    statusBadge = '<span class="badge badge-verified">Active</span>';
+                } else {
+                    statusBadge = '<span class="badge" style="background: #FF9800;">Pending</span>';
+                }
+                
+                let verificationStatus = '';
+                if (user.verification === 'verified') {
+                    verificationStatus = '<span class="badge badge-verified">Verified</span>';
+                } else if (user.verification === 'kyc_pending') {
+                    verificationStatus = '<span class="badge" style="background: #FF9800;">KYC Pending</span>';
+                } else {
+                    verificationStatus = '<span class="badge" style="background: #F44336;">Unverified</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${tierBadge}</td>
+                    <td>${statusBadge}</td>
+                    <td>${verificationStatus}</td>
+                    <td class="action-btns">
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">View</button>
+                        <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Edit</button>
+                    </td>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+
+        // Load host applications
+        function loadHostApplications() {
+            const container = document.getElementById('host-applications');
+            container.innerHTML = '';
+            
+            mockData.hostApplications.forEach(app => {
+                const row = document.createElement('tr');
+                
+                let tierBadge = '';
+                if (app.requestedTier === 'black') {
+                    tierBadge = '<span class="badge badge-black">Black</span>';
+                } else if (app.requestedTier === 'gold') {
+                    tierBadge = '<span class="badge badge-gold">Gold</span>';
+                } else {
+                    tierBadge = '<span class="badge badge-verified">Verified</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${app.name}</td>
+                    <td>${tierBadge}</td>
+                    <td>${app.submitted}</td>
+                    <td>${app.documents} files</td>
+                    <td class="action-btns">
+                        <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Approve</button>
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Review</button>
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.9rem; background: #F44336; color: white; border-color: #F44336;">Deny</button>
+                    </td>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+
+        // Load admin invitations
+        function loadAdminInvitations() {
+            const container = document.getElementById('admin-invitations');
+            container.innerHTML = '';
+            
+            mockData.adminInvitations.forEach(inv => {
+                const row = document.createElement('tr');
+                
+                let escrowBadge = '';
+                if (inv.escrow === 'held') {
+                    escrowBadge = '<span class="badge" style="background: #FF9800;">Held</span>';
+                } else {
+                    escrowBadge = '<span class="badge badge-verified">Released</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${inv.guest}</td>
+                    <td>${inv.host}</td>
+                    <td>${inv.date}</td>
+                    <td>$${inv.amount}</td>
+                    <td>${escrowBadge}</td>
+                    <td class="action-btns">
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">View</button>
+                        ${inv.escrow === 'held' ? '<button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Release</button>' : ''}
+                    </td>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+
+        // Load disputes
+        function loadDisputes() {
+            const container = document.getElementById('disputes-list');
+            container.innerHTML = '';
+            
+            mockData.disputes.forEach(dispute => {
+                const row = document.createElement('tr');
+                
+                let statusBadge = '';
+                if (dispute.status === 'under_review') {
+                    statusBadge = '<span class="badge" style="background: #2196F3;">Under Review</span>';
+                } else {
+                    statusBadge = '<span class="badge" style="background: #FF9800;">Pending</span>';
+                }
+                
+                row.innerHTML = `
+                    <td>${dispute.id}</td>
+                    <td>${dispute.parties}</td>
+                    <td>$${dispute.amount}</td>
+                    <td>${dispute.issue}</td>
+                    <td>${dispute.filed}</td>
+                    <td class="action-btns">
+                        <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Review</button>
+                        <button class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.9rem;">Messages</button>
+                    </td>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+
+        // Load chats
+        function loadChats() {
+            const chatList = document.getElementById('chat-list');
+            chatList.innerHTML = '';
+            
+            mockData.chats.forEach(chat => {
+                const host = mockData.hosts.find(h => h.id === chat.hostId);
+                if (!host) return;
+                
+                const chatItem = document.createElement('div');
+                chatItem.className = 'chat-item';
+                chatItem.setAttribute('data-chat-id', chat.id);
+                
+                if (activeChatId === chat.id) {
+                    chatItem.classList.add('active');
+                }
+                
+                chatItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong>${host.name}</strong>
+                        ${chat.unread ? '<span style="background: var(--accent); color: white; width: 10px; height: 10px; border-radius: 50%; display: inline-block;"></span>' : ''}
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--gray); margin-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${chat.lastMessage}</p>
+                    <p style="font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem;">${chat.lastMessageTime}</p>
+                `;
+                
+                chatItem.addEventListener('click', function() {
+                    openChat(chat.id);
+                });
+                
+                chatList.appendChild(chatItem);
+            });
+            
+            // If no active chat selected, select the first one
+            if (mockData.chats.length > 0 && !activeChatId) {
+                openChat(mockData.chats[0].id);
+            }
+        }
+
+        // Open a chat
+        function openChat(chatId) {
+            activeChatId = chatId;
+            const chat = mockData.chats.find(c => c.id === chatId);
+            
+            if (!chat) return;
+            
+            const host = mockData.hosts.find(h => h.id === chat.hostId);
+            if (!host) return;
+            
+            // Update chat list UI
+            document.querySelectorAll('.chat-item').forEach(item => {
+                item.classList.remove('active');
+                if (parseInt(item.getAttribute('data-chat-id')) === chatId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Update chat header
+            document.getElementById('chat-with-name').textContent = host.name;
+            
+            let tierText = '';
+            if (host.tier === 'black') {
+                tierText = 'Black Tier Host';
+            } else if (host.tier === 'gold') {
+                tierText = 'Gold Tier Host';
+            } else {
+                tierText = 'Verified Host';
+            }
+            
+            document.getElementById('chat-with-tier').textContent = `${tierText} • Dinner: ${chat.date || host.date}`;
+            
+            // Load messages
+            const messagesContainer = document.getElementById('chat-messages');
+            messagesContainer.innerHTML = '';
+            
+            chat.messages.forEach(message => {
+                const messageEl = document.createElement('div');
+                messageEl.className = `message ${message.sender === 'guest' ? 'sent' : 'received'}`;
+                
+                messageEl.innerHTML = `
+                    <div class="message-content">${message.text}</div>
+                    <div class="message-time">${message.time}</div>
+                `;
+                
+                messagesContainer.appendChild(messageEl);
+            });
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Enable input
+            document.getElementById('message-input').disabled = false;
+            document.getElementById('send-message').disabled = false;
+            document.getElementById('message-input').focus();
+            
+            // Mark as read
+            chat.unread = false;
+        }
+
+        // Send a message
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const messageText = input.value.trim();
+            
+            if (!messageText || !activeChatId) return;
+            
+            const chat = mockData.chats.find(c => c.id === activeChatId);
+            if (!chat) return;
+            
+            // Add message to mock data
+            const newMessage = {
+                id: chat.messages.length + 1,
+                sender: 'guest',
+                text: messageText,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            
+            chat.messages.push(newMessage);
+            chat.lastMessage = messageText;
+            chat.lastMessageTime = newMessage.time;
+            
+            // Clear input
+            input.value = '';
+            
+            // Update UI
+            openChat(activeChatId);
+            
+            // Simulate a response after 2 seconds
+            setTimeout(() => {
+                const responses = [
+                    "That sounds great!",
+                    "Looking forward to it.",
+                    "I'll see you then!",
+                    "Thanks for confirming."
+                ];
+                
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                
+                const responseMessage = {
+                    id: chat.messages.length + 1,
+                    sender: 'host',
+                    text: response,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+                
+                chat.messages.push(responseMessage);
+                chat.lastMessage = response;
+                chat.lastMessageTime = responseMessage.time;
+                
+                openChat(activeChatId);
+            }, 2000);
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Randomly update invitation status (for demo purposes)
+            if (Math.random() > 0.7 && mockData.invitations.some(inv => inv.status === 'pending')) {
+                // Find a pending invitation
+                const pendingInv = mockData.invitations.find(inv => inv.status === 'pending');
+                if (pendingInv) {
+                    // Randomly accept or decline
+                    if (Math.random() > 0.3) {
+                        pendingInv.status = 'accepted';
+                        pendingInv.chatId = mockData.chats.length + 1;
+                        
+                        // Add a new chat
+                        const host = mockData.hosts.find(h => h.id === pendingInv.hostId);
+                        if (host) {
+                            mockData.chats.push({
+                                id: pendingInv.chatId,
+                                hostId: host.id,
+                                guestId: mockData.currentUser.id,
+                                lastMessage: "Your invitation was accepted!",
+                                lastMessageTime: "Just now",
+                                unread: true,
+                                messages: [
+                                    { id: 1, sender: 'host', text: `Hi! I've accepted your dinner invitation for ${pendingInv.date}. Looking forward to meeting you!`, time: "Just now" }
+                                ]
+                            });
+                        }
+                        
+                        console.log(`Invitation ${pendingInv.id} was accepted!`);
+                    } else {
+                        pendingInv.status = 'declined';
+                        console.log(`Invitation ${pendingInv.id} was declined.`);
+                    }
+                }
+            }
+        }, 10000); // Check every 10 seconds
+    </script>
+</body>
+</html>
